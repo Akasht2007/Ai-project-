@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expenses — Spendly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ecfb55c195ad27ba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#A3FAEF',
+        'primary-soft': '#E0F2F1',
+        'on-primary-soft': '#003733',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E6E1',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9C573A',
+        'on-tertiary-container': '#FFE5DB',
+        'tertiary-soft': '#FFEDE7',
+        'on-tertiary-soft': '#552007',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'on-surface-variant': '#3E4947',
+        'outline': '#6B7574',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'page-x': '16px',
+        'nav-height': '72px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '220ms',
+        'chart-fill': '300ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+        'chart-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chart-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-surface pb-3xl">
+
+    <!-- Shared Top Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-x py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Spendly</span>
+      </div>
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-body text-label-sm">
+        <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">calendar_today</span>
+        <span data-design-text-token="label-sm">Dec 2026</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x pt-xl pb-2xl flex flex-col gap-lg">
+
+      <div class="flex items-center justify-between gap-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Expenses</h1>
+        <a href="../add-expense/AddExpense.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">New</span>
+        </a>
+      </div>
+
+      <!-- Search Input -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-xs">
+        <span class="sr-only font-body text-label-sm" data-design-text-token="label-sm">Search expenses</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-md pointer-events-none">search</span>
+          <input id="expense-search" type="search" placeholder="Search merchant, category, or card" class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-3xl pr-lg py-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+      </label>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="All" aria-pressed="true" class="filter-chip shrink-0 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" data-filter="Groceries" aria-pressed="false" class="filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low">
+          <span data-design-text-token="label-sm">Groceries</span>
+        </button>
+        <button type="button" data-filter="Dining" aria-pressed="false" class="filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low">
+          <span data-design-text-token="label-sm">Dining</span>
+        </button>
+        <button type="button" data-filter="Transport" aria-pressed="false" class="filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low">
+          <span data-design-text-token="label-sm">Transport</span>
+        </button>
+        <button type="button" data-filter="Bills" aria-pressed="false" class="filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low">
+          <span data-design-text-token="label-sm">Bills</span>
+        </button>
+      </div>
+
+      <!-- Summary Strip -->
+      <div class="flex items-center justify-between gap-sm px-xs">
+        <span id="list-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">8 expenses · $1,089.35</span>
+        <button id="reset-filters" type="button" hidden class="font-body text-label-sm text-primary hover:underline">
+          <span data-design-text-token="label-sm">Clear filters</span>
+        </button>
+      </div>
+
+      <!-- Transaction List Container -->
+      <div id="transactions-container" class="flex flex-col gap-lg">
+        <!-- Rendered by inline script -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" hidden class="bg-surface-container-lowest border border-outline-variant rounded-xl p-2xl flex flex-col items-center text-center gap-md">
+        <span class="w-12 h-12 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="title-md" class="font-body text-title-md text-on-surface">No matching expenses</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Try another keyword or clear your category filter.</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-md py-sm">
+      <div class="grid grid-cols-4 items-center gap-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-tap-feedback ease-tap-feedback">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Home</span>
+        </a>
+        <a href="../expenses-list/ExpensesList.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Expenses</span>
+        </a>
+        <a href="../add-expense/AddExpense.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-tap-feedback ease-tap-feedback">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Add</span>
+        </a>
+        <a href="../statistics/Statistics.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-tap-feedback ease-tap-feedback">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Stats</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const transactions = [
+        { id: 1, dateGroup: 'Today, Dec 14', merchant: "Trader Joe's", category: 'Groceries', method: 'Apple Pay', amount: 64.20, icon: 'shopping_bag', tone: 'primary' },
+        { id: 2, dateGroup: 'Today, Dec 14', merchant: 'Blue Bottle Coffee', category: 'Dining', method: 'Apple Pay', amount: 6.75, icon: 'local_cafe', tone: 'tertiary' },
+        { id: 3, dateGroup: 'Today, Dec 14', merchant: 'Tartine Bakery', category: 'Dining', method: 'Chase ••4821', amount: 43.25, icon: 'restaurant', tone: 'tertiary' },
+        { id: 4, dateGroup: 'Yesterday, Dec 13', merchant: 'Metro Transit Pass', category: 'Transport', method: 'Apple Pay', amount: 33.00, icon: 'directions_subway', tone: 'neutral' },
+        { id: 5, dateGroup: 'Yesterday, Dec 13', merchant: 'Whole Foods Market', category: 'Groceries', method: 'Chase ••4821', amount: 54.20, icon: 'shopping_bag', tone: 'primary' },
+        { id: 6, dateGroup: 'Dec 11', merchant: 'Pacific Gas & Electric', category: 'Bills', method: 'Debit ••1094', amount: 112.40, icon: 'bolt', tone: 'neutral' },
+        { id: 7, dateGroup: 'Dec 11', merchant: 'Spotify Duo', category: 'Bills', method: 'Chase ••4821', amount: 16.99, icon: 'music_note', tone: 'neutral' },
+        { id: 8, dateGroup: 'Dec 10', merchant: 'Apt 4B Rent Share', category: 'Bills', method: 'Debit ••1094', amount: 758.56, icon: 'home', tone: 'primary' }
+      ];
+
+      let activeFilter = 'All';
+      let searchQuery = '';
+
+      const searchEl = document.getElementById('expense-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const containerEl = document.getElementById('transactions-container');
+      const summaryEl = document.getElementById('list-summary');
+      const emptyEl = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters');
+
+      function toneClasses(tone) {
+        if (tone === 'primary') return 'bg-primary-soft text-on-primary-soft';
+        if (tone === 'tertiary') return 'bg-tertiary-soft text-on-tertiary-soft';
+        return 'bg-surface-container text-on-surface-variant';
+      }
+
+      function renderList() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = transactions.filter(t => {
+          const matchesCat = activeFilter === 'All' || t.category === activeFilter;
+          const matchesQ = !q || t.merchant.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || t.method.toLowerCase().includes(q);
+          return matchesCat && matchesQ;
+        });
+
+        const total = filtered.reduce((sum, t) => sum + t.amount, 0);
+        summaryEl.textContent = filtered.length + (filtered.length === 1 ? ' expense' : ' expenses') + ' · $' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        resetBtn.hidden = (activeFilter === 'All' && !q);
+
+        if (filtered.length === 0) {
+          containerEl.innerHTML = '';
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        const groups = {};
+        filtered.forEach(item => {
+          if (!groups[item.dateGroup]) groups[item.dateGroup] = [];
+          groups[item.dateGroup].push(item);
+        });
+
+        containerEl.innerHTML = '';
+        Object.keys(groups).forEach(dateLabel => {
+          const section = document.createElement('section');
+          section.className = 'flex flex-col gap-sm';
+
+          const heading = document.createElement('h2');
+          heading.setAttribute('data-design-text-token', 'label-sm');
+          heading.className = 'font-body text-label-sm text-on-surface-variant px-xs';
+          heading.textContent = dateLabel;
+
+          const card = document.createElement('div');
+          card.className = 'bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-surface-container';
+
+          groups[dateLabel].forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'px-lg py-md flex items-center justify-between gap-md';
+
+            row.innerHTML =
+              '<div class="flex items-center gap-md min-w-0">' +
+                '<span class="w-10 h-10 rounded-full ' + toneClasses(item.tone) + ' inline-flex items-center justify-center shrink-0">' +
+                  '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + item.icon + '</span>' +
+                '</span>' +
+                '<div class="min-w-0">' +
+                  '<p data-design-text-token="title-md" class="font-body text-title-md text-on-surface truncate">' + item.merchant + '</p>' +
+                  '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">' + item.category + ' · ' + item.method + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span data-design-text-token="title-md" class="font-body text-title-md text-on-surface tabular-nums shrink-0">-$' + item.amount.toFixed(2) + '</span>';
+
+            card.appendChild(row);
+          });
+
+          section.appendChild(heading);
+          section.appendChild(card);
+          containerEl.appendChild(section);
+        });
+      }
+
+      searchEl.addEventListener('input', function () {
+        searchQuery = this.value;
+        renderList();
+      });
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', function () {
+          activeFilter = this.dataset.filter;
+          filterChips.forEach(c => {
+            const active = c.dataset.filter === activeFilter;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip shrink-0 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback'
+              : 'filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low';
+          });
+          renderList();
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeFilter = 'All';
+        searchQuery = '';
+        searchEl.value = '';
+        filterChips.forEach(c => {
+          const active = c.dataset.filter === 'All';
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active
+            ? 'filter-chip shrink-0 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback'
+            : 'filter-chip shrink-0 px-lg py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body text-label-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-surface-container-low';
+        });
+        renderList();
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>
